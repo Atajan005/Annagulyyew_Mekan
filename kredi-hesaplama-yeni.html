@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kredi Hesaplama</title>
+</head>
+<body>
+    <h1>Kredi Hesaplama Sistemi</h1>
+    <form id="krediForm">
+        <label for="anaPara">Ana Para (Principal):</label>
+        <input type="number" id="anaPara" required><br><br>
+        <label for="faizOrani">Faiz Oranı (%):</label>
+        <input type="number" id="faizOrani" required><br><br>
+        <label for="vade">Vade (ay):</label>
+        <input type="number" id="vade" required><br><br>
+        <button type="submit">Hesapla</button>
+    </form>
+    <h2>Hesap Sonuçları:</h2>
+    <p id="sonuc"></p>
+
+    <script>
+        document.getElementById('krediForm').onsubmit = function(event) {
+            event.preventDefault();
+            
+            var anaPara = parseFloat(document.getElementById('anaPara').value);
+            var faizOrani = parseFloat(document.getElementById('faizOrani').value) / 100;
+            var vade = parseInt(document.getElementById('vade').value);
+            
+            var toplamTutar = anaPara * Math.pow((1 + faizOrani / 12), vade);
+            var aylikTaksit = toplamTutar / vade;
+            
+            document.getElementById('sonuc').innerHTML = 'Toplam Tutar: ' + toplamTutar.toFixed(2) + ' TL, Aylık Taksit: ' + aylikTaksit.toFixed(2) + ' TL';
+        };
+    </script>
+</body>
+</html>
